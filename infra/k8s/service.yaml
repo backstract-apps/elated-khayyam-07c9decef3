@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: elated-khayyam-07c9decef3-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: elated-khayyam-07c9decef3
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

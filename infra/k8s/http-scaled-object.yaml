@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: elated-khayyam-07c9decef3-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-2cf7e2-coll-8d1739d4b34b4e48b5b5e5ecc5e16764/ # e.g. /infallible-naveen-... elated-khayyam-07c9decef3/
+  scaleTargetRef:
+    name: elated-khayyam-07c9decef3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: elated-khayyam-07c9decef3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
